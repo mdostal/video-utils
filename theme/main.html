@@ -22,6 +22,7 @@
   <div class="wrap">
     <a class="brand" href="{{ '.' | url }}"><img alt="" src="{{ assets }}mark.svg">video-utils</a>
     <nav aria-label="Main">
+      <a href="{{ '.' | url }}#quickstart">Quickstart</a>
       {% for item in nav if not item.is_homepage %}
       <a href="{{ item.url | url }}"{% if item.active %} aria-current="page"{% endif %}>{{ item.title }}</a>
       {% endfor %}
@@ -60,7 +61,8 @@
 </main>
 <footer class="wrap split">
   <a href="{{ '.' | url }}" class="brand"><img src="{{ assets }}mark.svg" alt="">video-utils</a>
-  <a href="https://tools.mdostal.com/">More tools ↗</a>
+  <a href="https://tools.mdostal.com/">More tools by Mathew Dostal ↗</a>
+  <a href="{{ config.repo_url }}">GitHub ↗</a>
   <a href="{{ config.repo_url }}/blob/main/LICENSE">MIT license ↗</a>
 </footer>
 </body>

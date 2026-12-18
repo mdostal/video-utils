@@ -47,14 +47,29 @@
 main > section { border-top: 1px solid var(--line); padding-block: clamp(2.5rem, 5vw, 4.5rem) }
 .tools, .flow ol, #quickstart { display: grid; gap: 2.6rem; grid-template-columns: repeat(3, 1fr) }
 .tools, .flow ol { margin-top: 2.5rem }
+.tools > div { background: var(--panel); border: 1px solid var(--line); border-radius: var(--large); padding: 1.5rem }
 .tools h3 { margin: .75rem 0 }
 .tools p, .flow p, main > p, #quickstart p { color: var(--muted); margin-bottom: 0; max-width: 76ch }
 .tools > div > code, .flow code { color: var(--link); font-weight: bold }
-.flow ol { grid-template-columns: repeat(4, 1fr); padding: 0; list-style: none; gap: 0 }
+.tools > div > code { font-size: .875rem }
+.flow ol { grid-template-columns: repeat(4, 1fr); padding: 0; list-style: none; gap: 0; counter-reset: stage }
 .flow li { padding: 1.5rem; background: var(--soft); position: relative }
 .flow li + li::before { content: "→"; position: absolute; left: -.6rem; top: 33%; font-size: 1.4rem }
+.flow li { counter-increment: stage }
 .flow li code { display: block; margin-bottom: .25rem; font-size: 1.12rem }
+.flow li::after { content: counter(stage, decimal-leading-zero); position: absolute; right: 1rem; top: 1rem; font: 700 .8125rem ui-monospace, monospace; color: var(--muted) }
+.review { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(2rem, 5vw, 4rem); align-items: center }
+.review h2 { margin: 1rem 0 }
+.review p { color: var(--muted); max-width: 52ch }
+.review img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--large); box-shadow: 0 16px 28px -20px #130f0c66 }
 #quickstart { grid-template-columns: .8fr 1.2fr; align-items: start; padding-bottom: 1rem }
+.steps { padding-left: 1.4rem; color: var(--muted) }
+.steps li { margin-block: 1rem; padding-left: .35rem }
+.steps strong { color: var(--ink) }
+.note { margin-top: 1.5rem; padding: 1.25rem 1.5rem; background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--orange); border-radius: var(--radius) }
+.note p { margin: .5rem 0 0 }
+.more { padding-block: 1.5rem 0 }
+kbd { border: 1px solid var(--muted); border-radius: 4px; padding: .05em .4em }
 #quickstart h2 { margin-top: 1rem }
 .terminal { padding: 1rem 1.5rem }
 .terminal pre { margin-block: 1.25rem; line-height: 1.8 }
@@ -72,7 +87,7 @@ aside nav a:hover { text-decoration: underline }
 footer { border-top: 1px solid var(--line); margin-top: 4rem; padding: 2rem 0 3rem }
 footer a { display: flex; align-items: center; min-height: 44px }
 @media (max-width: 58rem) {
-  .hero, #quickstart, .reference { grid-template-columns: 1fr; gap: 2rem }
+  .hero, #quickstart, .reference, .review { grid-template-columns: 1fr; gap: 2rem }
   .hero { max-width: 41rem; margin-inline: auto }
   .intro h1 { font-size: clamp(3rem, 11vw, 5rem) }
   .intro p { max-width: 44ch }
@@ -96,4 +111,18 @@ footer a { display: flex; align-items: center; min-height: 44px }
   .flow li + li::before, .flow li:nth-child(3)::before { content: "↓"; left: 1.5rem; top: -1rem }
   .terminal { padding: .875rem }
   footer .brand { width: 100% }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .intro > *, .deck { animation: rise 560ms var(--ease) backwards }
+  .intro > :nth-child(2) { animation-delay: 70ms }
+  .intro > :nth-child(3) { animation-delay: 140ms }
+  .intro > :nth-child(4) { animation-delay: 210ms }
+  .deck { animation-delay: 160ms }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px) } }
+  .tools > div, .action, .github { transition: transform var(--fast) var(--ease), box-shadow var(--fast) var(--ease), border-color var(--fast) }
+  .terminal button, .transport button { transition: background var(--fast), box-shadow var(--fast), transform 90ms var(--ease) }
+  .transport button:active, .terminal button:active { transform: scale(.95) }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .tools > div:hover { transform: translateY(-3px); border-color: var(--muted) }
 }

@@ -1,6 +1,7 @@
 .wrap { max-width: 66rem }
 main { padding-block: clamp(2rem, 6vw, 4rem) }
-main > .split { align-items: baseline; margin-bottom: 2rem }
+main > .split { align-items: baseline; flex-wrap: wrap; margin-bottom: 2rem }
+main > .split h1 { overflow-wrap: normal }
 .recordings { list-style: none; margin: 0; padding: 0 }
 .recordings li { border-top: 1px solid var(--line) }
 .recordings a {
@@ -9,17 +10,27 @@ main > .split { align-items: baseline; margin-bottom: 2rem }
 }
 .recordings a:hover .display { color: var(--link) }
 .recordings .display { font-size: clamp(1.35rem, 3vw, 1.85rem) }
-.recordings img, .placeholder { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius) }
-.placeholder { display: grid; place-items: center; background: var(--soft); color: var(--muted) }
+.thumb { display: block; overflow: hidden; border-radius: var(--radius); aspect-ratio: 16 / 9; background: var(--soft) }
+.thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 420ms var(--ease) }
+.placeholder { display: grid; place-items: center; color: var(--muted); border: 1px dashed var(--muted) }
+.skip { position: absolute; left: 1rem; top: -10rem }
+.skip:focus { top: 1rem; background: var(--panel); padding: 1rem; z-index: 2 }
+.lede { max-width: 58ch; margin: -.75rem 0 2rem; color: var(--muted); font-size: 1.1rem }
+.lede code, .empty p code { color: var(--link) }
+.back { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; margin-bottom: .75rem; font-weight: 650 }
 .recordings small { display: block; margin-top: .3rem; font-size: .9rem; color: var(--muted) }
 .status { font-size: .92rem; font-weight: 650 }
-.status::before { content: ""; display: inline-block; width: .66rem; height: .66rem; margin-right: .55rem; border-radius: 50%; border: 2px solid var(--muted) }
-.ready::before { background: var(--orange); border-color: var(--orange) }
-.arrow { font-size: 1.6rem; text-align: right }
+.status::before { content: ""; display: inline-block; width: .75rem; height: .75rem; margin-right: .55rem; border-radius: 50%; border: 2px solid var(--muted); vertical-align: -1px }
+.status.awaiting::before { border-style: dashed }
+.status.reviewed::before { box-shadow: inset 0 0 0 2px var(--panel); background: var(--muted) }
+.status.ready::before { background: var(--orange); border-color: var(--orange) }
+.arrow { font-size: 1.6rem; text-align: right; transition: transform var(--fast) var(--ease) }
 .workspace { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(1.5rem, 4vw, 3rem); margin-top: 2rem }
 .workspace > * { min-width: 0 }
 .workspace img, video { width: 100%; border-radius: var(--large); background: var(--black); max-height: 65vh; object-fit: contain }
 .workspace video { aspect-ratio: 16 / 9 }
+.stage { border-radius: var(--large) }
+.blank { display: grid; place-items: center; align-content: center; gap: .6rem; aspect-ratio: 16 / 9; border-radius: var(--large); border: 1px dashed var(--muted); background: var(--soft); color: var(--muted); font-weight: 650 }
 .workspace h2, .section-title { display: block; font: 700 1.55rem/1.2 Bricolage, sans-serif; letter-spacing: -.03em; margin: 0 0 1rem }
 .review { white-space: pre-wrap; margin-bottom: 2rem }
 .suggestion { border-top: 1px solid var(--line); padding: 1rem 0 }
@@ -27,13 +38,35 @@ main > .split { align-items: baseline; margin-bottom: 2rem }
 .suggestion p { margin: .5rem 0 }
 .file { display: flex; align-items: center; min-height: 48px; gap: .75rem; font-weight: 650 }
 .empty { background: var(--panel); padding: 1.5rem; border-radius: var(--large) }
-.empty code { display: block; margin: .5rem 0; color: var(--link) }
+.empty h2 { margin-bottom: .75rem }
+.cmd { display: flex; align-items: flex-start; gap: .75rem; padding: .75rem .75rem .75rem 1rem; border-radius: var(--radius); background: var(--soft) }
+.cmd code { flex: 1; min-width: 0; color: var(--link); align-self: center; overflow-wrap: anywhere }
+.cmd button { flex: none; position: relative; min-width: 4.5rem; min-height: 44px; padding: 0 1rem; border: 1px solid var(--muted); border-radius: var(--small); background: transparent; font-weight: 650;
+  transition: background var(--fast), border-color var(--fast), transform 90ms var(--ease) }
+.cmd button:hover { background: var(--paper); border-color: var(--ink) }
+.cmd button[data-done] { border-color: var(--link); color: var(--link) }
+.cmd button[data-done]::before { content: ""; display: inline-block; width: .7em; height: .4em; margin-right: .45em; border: solid currentColor; border-width: 0 0 2.5px 2.5px; transform: translateY(-.14em) rotate(-45deg) }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .recordings a:hover .arrow { transform: translateX(6px) }
+  .recordings a:hover .thumb img { transform: scale(1.05) }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 180ms }
+  ::view-transition-group(*) { animation-duration: 320ms; animation-timing-function: var(--ease) }
+  .recordings li { animation: rise 420ms var(--ease) backwards; animation-delay: calc(var(--i, 0) * 60ms) }
+  .cmd button:active { transform: scale(.96) }
+  .workspace > * { animation: rise 420ms var(--ease) backwards }
+  .workspace > :nth-child(2) { animation-delay: 90ms }
+  @keyframes rise { from { opacity: 0; transform: translateY(10px) } }
+}
 @media (max-width: 48rem) {
   .workspace { grid-template-columns: 1fr }
   .recordings a { grid-template-columns: 24% 1fr 1.25rem; gap: .2rem .875rem }
-  .recordings img, .placeholder, .arrow { grid-row: 1/3 }
+  .recordings .thumb, .arrow { grid-row: 1/3 }
   .arrow { grid-column: 3 }
   .recordings .status { grid-column: 2; font-size: .85rem }
   .recordings small { font-size: .8rem }
   .mast .label { font-size: .69rem; letter-spacing: .01em }
 }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }

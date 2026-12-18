@@ -1,0 +1,39 @@
+.wrap { max-width: 66rem }
+main { padding-block: clamp(2rem, 6vw, 4rem) }
+main > .split { align-items: baseline; margin-bottom: 2rem }
+.recordings { list-style: none; margin: 0; padding: 0 }
+.recordings li { border-top: 1px solid var(--line) }
+.recordings a {
+  display: grid; grid-template-columns: 9rem 1fr auto 2rem; gap: var(--gap);
+  align-items: center; padding: 1rem 0; color: inherit; text-decoration: none;
+}
+.recordings a:hover .display { color: var(--link) }
+.recordings .display { font-size: clamp(1.35rem, 3vw, 1.85rem) }
+.recordings img, .placeholder { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius) }
+.placeholder { display: grid; place-items: center; background: var(--soft); color: var(--muted) }
+.recordings small { display: block; margin-top: .3rem; font-size: .9rem; color: var(--muted) }
+.status { font-size: .92rem; font-weight: 650 }
+.status::before { content: ""; display: inline-block; width: .66rem; height: .66rem; margin-right: .55rem; border-radius: 50%; border: 2px solid var(--muted) }
+.ready::before { background: var(--orange); border-color: var(--orange) }
+.arrow { font-size: 1.6rem; text-align: right }
+.workspace { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(1.5rem, 4vw, 3rem); margin-top: 2rem }
+.workspace > * { min-width: 0 }
+.workspace img, video { width: 100%; border-radius: var(--large); background: var(--black); max-height: 65vh; object-fit: contain }
+.workspace video { aspect-ratio: 16 / 9 }
+.workspace h2, .section-title { display: block; font: 700 1.55rem/1.2 Bricolage, sans-serif; letter-spacing: -.03em; margin: 0 0 1rem }
+.review { white-space: pre-wrap; margin-bottom: 2rem }
+.suggestion { border-top: 1px solid var(--line); padding: 1rem 0 }
+.suggestion .mono { color: var(--link); font-size: .92rem }
+.suggestion p { margin: .5rem 0 }
+.file { display: flex; align-items: center; min-height: 48px; gap: .75rem; font-weight: 650 }
+.empty { background: var(--panel); padding: 1.5rem; border-radius: var(--large) }
+.empty code { display: block; margin: .5rem 0; color: var(--link) }
+@media (max-width: 48rem) {
+  .workspace { grid-template-columns: 1fr }
+  .recordings a { grid-template-columns: 24% 1fr 1.25rem; gap: .2rem .875rem }
+  .recordings img, .placeholder, .arrow { grid-row: 1/3 }
+  .arrow { grid-column: 3 }
+  .recordings .status { grid-column: 2; font-size: .85rem }
+  .recordings small { font-size: .8rem }
+  .mast .label { font-size: .69rem; letter-spacing: .01em }
+}

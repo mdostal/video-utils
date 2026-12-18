@@ -190,7 +190,7 @@ echo "$out" | grep -q "1 ok, 0 failed, 1 total" || fail "batch.sh summary line w
 pass "batch.sh re-run is resumable (skips completed stages)"
 
 # --- dashboard.py: index/slug/media routes + path-traversal guard ---
-DASH_PORT=18999
+DASH_PORT="${SMOKE_DASH_PORT:-18999}"
 "$BIN/dashboard.py" "$DASH_PORT" >/dev/null 2>&1 &
 DASH_PID=$!
 for _ in $(seq 1 30); do
@@ -198,16 +198,16 @@ for _ in $(seq 1 30); do
   sleep 0.2
 done
 
-code=$(curl -s -o /tmp/smoke-dash-index.$$.html -w "%{http_code}" "http://127.0.0.1:$DASH_PORT/")
+code=$(curl -s -o "$TMP/dash-index.html" -w "%{http_code}" "http://127.0.0.1:$DASH_PORT/")
 [ "$code" = "200" ] || fail "dashboard index returned $code"
-grep -q "demo" /tmp/smoke-dash-index.$$.html || fail "dashboard index did not list the demo slug"
-rm -f /tmp/smoke-dash-index.$$.html
+grep -q "demo" "$TMP/dash-index.html" || fail "dashboard index did not list the demo slug"
+rm -f "$TMP/dash-index.html"
 pass "dashboard.py index lists the demo slug"
 
-code=$(curl -s -o /tmp/smoke-dash-slug.$$.html -w "%{http_code}" "http://127.0.0.1:$DASH_PORT/slug/demo")
+code=$(curl -s -o "$TMP/dash-slug.html" -w "%{http_code}" "http://127.0.0.1:$DASH_PORT/slug/demo")
 [ "$code" = "200" ] || fail "dashboard slug view returned $code"
-grep -qi "review" /tmp/smoke-dash-slug.$$.html || fail "dashboard slug view missing review content"
-rm -f /tmp/smoke-dash-slug.$$.html
+grep -qi "review" "$TMP/dash-slug.html" || fail "dashboard slug view missing review content"
+rm -f "$TMP/dash-slug.html"
 pass "dashboard.py slug view renders review + clips"
 
 code=$(curl -s -o /dev/null -w "%{http_code}" "http://127.0.0.1:$DASH_PORT/slug/does-not-exist")
@@ -218,11 +218,26 @@ code=$(curl -s -o /dev/null -w "%{http_code}" "http://127.0.0.1:$DASH_PORT/media
 [ "$code" = "200" ] || fail "dashboard media route returned $code"
 pass "dashboard.py serves a real media file"
 
-code=$(curl -s -o /tmp/smoke-dash-trav.$$.out -w "%{http_code}" "http://127.0.0.1:$DASH_PORT/media/work/demo/../../../../../../etc/passwd")
-grep -q "root:" /tmp/smoke-dash-trav.$$.out && fail "dashboard path-traversal guard leaked /etc/passwd"
+code=$(curl -s -o "$TMP/dash-trav.out" -w "%{http_code}" "http://127.0.0.1:$DASH_PORT/media/work/demo/../../../../../../etc/passwd")
+grep -q "root:" "$TMP/dash-trav.out" && fail "dashboard path-traversal guard leaked /etc/passwd"
 [ "$code" = "404" ] || fail "dashboard path-traversal request should 404, got $code"
-rm -f /tmp/smoke-dash-trav.$$.out
+rm -f "$TMP/dash-trav.out"
 pass "dashboard.py blocks a path-traversal request"
+
+url="http://127.0.0.1:$DASH_PORT"
+code=$(curl -s -r 0-15 -o "$TMP/range" -w "%{http_code}" "$url/media/work/demo/thumbnail.jpg")
+[ "$code" = "206" ] && [ "$(wc -c < "$TMP/range")" -eq 16 ] || fail "dashboard range request"
+code=$(curl -s -o /dev/null -w "%{http_code}" "$url/assets/tokens.css")
+[ "$code" = "200" ] || fail "dashboard styles unavailable"
+mkdir -p "$TMP/work/cut #1"
+printf '%s' '<script>alert(1)</script>' > "$TMP/work/cut #1/review.md"
+echo 'null' > "$TMP/work/cut #1/clips.json"
+curl -fsS "$url/slug/cut%20%231" > "$TMP/review.html"
+grep -q '&lt;script&gt;' "$TMP/review.html" || fail "dashboard review must be plain text"
+grep -q 'Check clips.json' "$TMP/review.html" || fail "dashboard malformed suggestions"
+code=$(curl --path-as-is -s -o /dev/null -w "%{http_code}" "$url/slug/../work/demo")
+[ "$code" = "404" ] || fail "dashboard should reject nested slugs"
+pass "dashboard serves byte ranges, styles and safe review text"
 
 kill "$DASH_PID" 2>/dev/null || true
 wait "$DASH_PID" 2>/dev/null || true
@@ -270,7 +285,7 @@ rc=0; env -u FLAYR_API_KEY "$BIN/flayr-publish.py" "$READY" >/dev/null 2>&1 || r
 [ "$rc" -ne 0 ] || fail "flayr-publish.py should fail without FLAYR_API_KEY"
 pass "flayr-publish.py refuses to run without FLAYR_API_KEY"
 
-MOCK_PORT=$(python3 -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1",0)); print(s.getsockname()[1])')
+MOCK_PORT=${SMOKE_MOCK_PORT:-$(python3 -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1",0)); print(s.getsockname()[1])')}
 MOCK_LOG="$TMP/mock-flayr.jsonl"
 python3 "$HERE/mock_flayr.py" "$MOCK_PORT" "$MOCK_LOG" & MOCK_PID=$!
 for _ in $(seq 1 50); do curl -s "http://127.0.0.1:$MOCK_PORT/" >/dev/null 2>&1 && break; sleep 0.1; done

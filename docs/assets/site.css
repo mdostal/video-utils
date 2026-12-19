@@ -126,3 +126,23 @@ footer a { display: flex; align-items: center; min-height: 44px }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .tools > div:hover { transform: translateY(-3px); border-color: var(--muted) }
 }
+
+/* Theme button. Brand and button sit on the first row; the nav follows (on desktop it moves before the button). */
+.theme-btn { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: 0 .9rem; margin-left: auto; border: 1px solid var(--line); border-radius: var(--radius); background: transparent; font-size: .9rem; font-weight: 650 }
+.theme-btn:hover { border-color: var(--muted) }
+.theme-btn svg { flex: none }
+@media (min-width: 40.01rem) { .mast nav { order: 1; margin-left: auto } .theme-btn { order: 2; margin-left: 0 } }
+@media (max-width: 30rem) { .theme-btn .lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap } .theme-btn { padding: 0 .75rem } }
+.mast .wrap { flex-wrap: wrap }
+/* 404 */
+main > h1 + p { margin: 1.25rem 0 2rem }
+body > main.wrap { padding-block: clamp(3rem, 8vw, 6rem) }
+/* Motion kit tokens, fitted to this site. html:root outranks the kit's :root whichever loads first. */
+html:root { --mk-fast: var(--fast); --mk-ease-out: var(--ease); --mk-rest-shadow: none }
+/* Scroll reveal: motion.js adds rv-wait only below the fold and only when motion is allowed. */
+.rv-wait { opacity: 0; transform: translateY(14px) }
+.rv-in { opacity: 1; transform: none; transition: opacity var(--mk-slow) var(--mk-ease-out), transform var(--mk-slow) var(--mk-ease-out) }
+@media (prefers-reduced-motion: reduce) { .rv-wait { opacity: 1; transform: none } }
+/* Same still end state when the page asks for it with <html data-motion="reduce"> and the OS is on full motion. */
+html[data-motion="reduce"] *, html[data-motion="reduce"] *::before, html[data-motion="reduce"] *::after { animation: none !important; transition: none !important }
+html[data-motion="reduce"] .rv-wait { opacity: 1; transform: none }

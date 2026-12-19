@@ -2,7 +2,7 @@
 title: Command-line video tools
 ---
 
-<section class="features" aria-labelledby="features">
+<section class="features" data-reveal aria-labelledby="features">
   <h2 id="features">What's in the kit</h2>
   <div class="tools">
     <div><code>pull · ingest</code><h3>Bring in footage</h3><p>Download a Loom share or use a local file. Save metadata and audio beside a link to your original.</p></div>
@@ -14,18 +14,18 @@ title: Command-line video tools
   </div>
 </section>
 
-<section class="review" aria-labelledby="local">
+<section class="review" data-reveal aria-labelledby="local">
   <div>
     <div class="label kicker">Local dashboard</div>
     <h2 id="local">Check the cuts before you publish</h2>
     <p>Run <code>bin/video dashboard</code> to browse every recording, read its review, see the suggested ranges and play the clips you cut. It reads your work folder and never changes it, and it listens on this computer only.</p>
     <p><a href="ARCHITECTURE/#dashboard-dashboardpy">How the dashboard works</a></p>
   </div>
-  <img src="assets/dashboard.png" width="1600" height="1000" loading="lazy"
+  <img src="assets/dashboard.webp" width="1400" height="875" loading="lazy"
        alt="The dashboard open on a synthetic mountain sunrise: a clip player, the review text and one suggested range from 0:00 to 0:03.">
 </section>
 
-<section class="flow" aria-labelledby="pipeline">
+<section class="flow" data-reveal aria-labelledby="pipeline">
   <h2 id="pipeline">How it works</h2>
   <ol>
     <li><code>raws/</code>Original recording</li>
@@ -36,7 +36,7 @@ title: Command-line video tools
   <p>Each command reads and writes plain files. Set paths in the environment, <code>.videorc</code> or <code>video.toml</code>. Environment variables take priority. Use <code>VIDEO_FORCE=1</code> to repeat a completed stage.</p>
 </section>
 
-<section id="quickstart" aria-labelledby="start">
+<section id="quickstart" data-reveal aria-labelledby="start">
   <div>
     <div class="label kicker">Quickstart</div>
     <h2 id="start">Make your first cut</h2>

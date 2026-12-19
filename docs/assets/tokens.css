@@ -19,7 +19,7 @@
   --soft: #eeece5;
 }
 @media (prefers-color-scheme: dark) {
-:root {
+:root:not([data-theme="light"]) {
   --paper: #15171b;
   --panel: #202328;
   --ink: #f8f7f2;
@@ -28,4 +28,13 @@
   --link: #ff956f;
   --soft: #2a2d32;
 }
+}
+:root[data-theme="dark"] {
+  --paper: #15171b;
+  --panel: #202328;
+  --ink: #f8f7f2;
+  --muted: #c2c5ca;
+  --line: #484c50;
+  --link: #ff956f;
+  --soft: #2a2d32;
 }

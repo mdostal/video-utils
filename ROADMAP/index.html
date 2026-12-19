@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roadmap · video-utils</title>
+  <meta name="description" content="Turn a recording into short clips with composable command-line tools.">
+  <link rel="canonical" href="https://mdostal.github.io/video-utils/ROADMAP/">
+  
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/icon-32.png" sizes="32x32">
+  <link rel="icon" href="../assets/icon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="../assets/icon-180.png">
+  <link rel="preload" href="../assets/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+  
+  <link rel="stylesheet" href="../assets/tokens.css">
+  
+  <link rel="stylesheet" href="../assets/base.css">
+  
+  <link rel="stylesheet" href="../assets/site.css">
+  
+  <link rel="stylesheet" href="../assets/motion-kit.css">
+  
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="video-utils">
+  <meta property="og:title" content="Roadmap · video-utils">
+  <meta property="og:description" content="Turn a recording into short clips with composable command-line tools.">
+  <meta property="og:url" content="https://mdostal.github.io/video-utils/ROADMAP/">
+  <meta property="og:image" content="https://mdostal.github.io/video-utils/assets/dashboard.png">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="1000">
+  <meta property="og:image:alt" content="The video-utils dashboard open on a synthetic mountain sunrise: a clip player, the review text and one suggested range.">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>try{var t=localStorage.getItem('video-utils-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+  <script defer src="../assets/site.js"></script>
+  <script type="module" src="../assets/motion.js"></script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast">
+  <div class="wrap">
+    <a class="brand" href=".."><img alt="" src="../assets/mark.svg">video-utils</a>
+    <button class="theme-btn" type="button" data-theme-btn aria-label="Colour theme: auto. Change theme">
+      <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false" width="18" height="18"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/></svg>
+      <span class="lbl">Theme: auto</span>
+    </button>
+    <nav aria-label="Main">
+      <a href="..#quickstart">Quickstart</a>
+      
+      <a href="../ARCHITECTURE/">Architecture</a>
+      
+      <a href="./" aria-current="page">Roadmap</a>
+      
+      <a href="https://github.com/mdostal/video-utils" class="github">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+
+  <div class="reference">
+    <aside>
+      <label class="label" for="query">Search docs</label>
+      <input id="query" type="search" data-index="../search/search_index.json" data-root="..">
+      <div id="results" aria-live="polite"></div>
+      <nav aria-label="On this page">
+        
+        <a href="#built-today">Built today</a>
+        
+        <a href="#near-term">Near-term</a>
+        
+        <a href="#integrations">Integrations</a>
+        
+        <a href="#non-goals-for-now">Non-goals (for now)</a>
+        
+      </nav>
+    </aside>
+    <article><h1 id="roadmap">Roadmap<a class="headerlink" href="#roadmap" title="Permanent link">&para;</a></h1>
+<p>The plan-from document. Each bullet is a candidate feature — decompose into an epic + stories.
+Legend: ✅ built · 🚧 partial · 🔲 planned.</p>
+<h2 id="built-today">Built today<a class="headerlink" href="#built-today" title="Permanent link">&para;</a></h2>
+<ul>
+<li>✅ <code>loom-pull.sh</code> — Loom share → raw mp4.</li>
+<li>✅ <code>ingest.sh</code> — register raw, ffprobe metadata, audio extract.</li>
+<li>✅ <code>review.py</code> — pluggable-provider judge (Gemini by default) → <code>review.md</code> + <code>clips.json</code>.</li>
+<li>✅ <code>clip.sh</code> — cut shorts from <code>clips.json</code> or a manual range.</li>
+<li>✅ Env-driven config, media/secret git-ignored.</li>
+<li>✅ <strong>A real CLI</strong> — one <code>video</code> entrypoint wrapping all six stages
+  (<code>video pull|ingest|transcribe|review|caption|clip</code>) with <code>--help</code>, instead of separate scripts.</li>
+<li>✅ <strong>Config file</strong> — every tool loads an optional <code>.videorc</code>/<code>video.toml</code> (via <code>bin/lib/videoconfig.py</code>)
+  for keys not already set in the environment; env always wins.</li>
+<li>✅ <strong>Resumability</strong> — every stage skips work whose output already exists; <code>VIDEO_FORCE=1</code> to redo
+  (an env toggle, not a <code>--force</code> CLI flag, matching the project's existing env-config convention).
+  Verified for ingest/transcribe/review/reframe/clip; caption.sh's burn-in skip is implemented but
+  unverified (blocked by the same missing-libass gap as burn-in itself).</li>
+<li>✅ <strong>Test harness</strong> — <code>tests/smoke.sh</code> (CI-integrated, <code>.github/workflows/smoke.yml</code>) generates its
+  own synthetic sample and covers ingest/review(mock)/caption/clip/reframe + resumability;
+  <code>review.py</code>'s real Gemini call and <code>transcribe.sh</code>'s real-transcription path (needs a real whisper
+  binary) are intentionally excluded from automated CI coverage.</li>
+<li>✅ <strong>Provider abstraction</strong> — <code>review.py</code>'s Gemini calls moved behind <code>bin/lib/providers/</code>, selected
+  via <code>VIDEO_JUDGE_PROVIDER</code> (default <code>gemini</code>); a network-free <code>mock</code> provider proves it's genuinely
+  pluggable and now makes <code>review.py</code>'s own logic CI-testable. Only one real backend ships — adding a
+  second (OpenAI/Claude/etc.) would need its own API key decision.</li>
+<li>✅ <strong>Batch mode</strong> — <code>bin/batch.sh</code> runs the full pipeline unattended over every raw in a folder,
+  continuing past a failing video rather than aborting the batch; a summary prints at the end.</li>
+<li>✅ <strong>Dashboard</strong> — <code>bin/dashboard.py</code>, a stdlib-only local web view (<code>127.0.0.1</code> only, no auth) of
+  <code>work/</code>/<code>clips/</code> — slug index, per-slug review/clips/thumbnail view, path-traversal-guarded media
+  serving. <code>review.md</code> is shown as escaped plain text, not rendered Markdown (v1 simplification).</li>
+<li>✅ <strong>Backup adapter</strong> — <code>bin/backup.sh</code> pushes <code>$VIDEO_RAWS</code> to any rclone-supported destination
+  (Google Drive, S3, plain paths, etc.) via <code>rclone copy</code>; no rclone or no <code>VIDEO_BACKUP_REMOTE</code> is
+  non-fatal, no backend credentials touch this repo (rclone's own config holds those).</li>
+</ul>
+<h2 id="near-term">Near-term<a class="headerlink" href="#near-term" title="Permanent link">&para;</a></h2>
+<ul>
+<li>🚧 <strong>Transcription</strong> — <code>bin/transcribe.sh</code> + judge integration are built (local <code>whisper</code>/whisper.cpp
+  pass over <code>audio.wav</code> → timestamped <code>transcript.vtt</code>/<code>.txt</code>, fed to <code>review.py</code>'s judge prompt when
+  present); not yet verified end-to-end against a real recording with a whisper binary installed.</li>
+<li>🚧 <strong>Auto-captions / subtitle burn-in</strong> — <code>bin/caption.sh</code> generates <code>.srt</code> from the transcript
+  (verified) and can burn styled captions into shorts via ffmpeg's <code>subtitles</code> filter, but that needs
+  an ffmpeg build with <code>libass</code>, which a plain <code>brew install ffmpeg</code> does not guarantee — burn-in
+  itself is implemented but not yet verified end-to-end on a libass-enabled build.</li>
+<li>🚧 <strong>Vertical/short reframe</strong> — <code>bin/reframe.sh</code> exports 9:16/1:1 crops of cut clips, verified
+  end-to-end; the face/subject-aware center from the original ask is NOT built (plain center crop
+  only) — would need a real detection-model dependency.</li>
+<li>🚧 <strong>Thumbnail generator</strong> — <code>bin/thumbnail.py</code> extracts candidate frames via ffmpeg (verified) and
+  can ask the judge provider to pick the best one via a new <code>pick_frame</code> provider capability
+  (verified via the mock provider and the no-key graceful-degradation path); the real Gemini pick is
+  unverified end-to-end (no key in this environment).</li>
+</ul>
+<h2 id="integrations">Integrations<a class="headerlink" href="#integrations" title="Permanent link">&para;</a></h2>
+<p>All four items below need an operator decision (which service, which API key/credential) before any
+code can be written — none are silently buildable the way Backup adapter turned out to be.
+- ✅ <strong>Flayr publish hook</strong> — <code>bin/flayr-publish.py</code> uploads each clip in <code>ready/&lt;slug&gt;/</code> and files
+  it as a Flayr draft (caption from <code>&lt;clip&gt;.md</code> or <code>caption.md</code>) in a named brand, via Flayr's v2 API
+  (<code>/api/v2/media/upload-url</code>, <code>/api/v2/brands</code>, <code>/api/v2/content</code>). Drafts only — scheduling and
+  campaigns happen in Flayr. Covered by <code>tests/smoke.sh</code> against a local mock of the API; the real
+  API call needs a Flayr API key.
+- 🔲 <strong>Opus Clip hook</strong> — a public API now exists (<code>developer.opus.pro</code>, v2, API-key auth, checked
+  2026-09-08) — this bullet is no longer gated on "if/when a public API exists". Needs an
+  <code>OPUS_API_KEY</code> decision from the operator before building the integration; the manual-upload
+  path remains the fallback until then.
+- 🔲 <strong>Platform publishers</strong> — native upload to LinkedIn / YouTube / etc. via their APIs. Needs a
+  per-platform OAuth app + credentials decision.</p>
+<h2 id="non-goals-for-now">Non-goals (for now)<a class="headerlink" href="#non-goals-for-now" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Not a video <em>editor</em> (no timeline UI) — it orchestrates capture→judge→clip→handoff.</li>
+<li>Not a hosting/CDN — masters live in your own backup, not here.</li>
+</ul></article>
+  </div>
+
+</main>
+<footer class="wrap split">
+  <a href=".." class="brand"><img src="../assets/mark.svg" alt="">video-utils</a>
+  <a href="https://tools.mdostal.com/">More tools by Mathew Dostal ↗</a>
+  <a href="https://github.com/mdostal/video-utils">GitHub ↗</a>
+  <a href="https://github.com/mdostal/video-utils/blob/main/LICENSE">MIT license ↗</a>
+</footer>
+</body>
+</html>

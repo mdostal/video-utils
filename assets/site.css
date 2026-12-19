@@ -1,0 +1,148 @@
+[hidden] { display: none !important }
+.skip { position: absolute; left: 1rem; top: -10rem }
+.skip:focus { top: 1rem; background: var(--panel); padding: 1rem; z-index: 2 }
+.mast nav, footer { display: flex; gap: clamp(1rem, 3vw, 2.5rem); flex-wrap: wrap }
+.mast a, footer a { color: inherit; text-decoration: none }
+.mast a:hover, footer a:hover, [aria-current] { text-decoration: underline }
+.github { border: 1px solid var(--line); border-radius: var(--radius); padding: 0 1rem }
+.hero { display: grid; grid-template-columns: .97fr 1.1fr; align-items: center; gap: 4%; padding-block: clamp(3rem, 6vw, 6rem) }
+.kicker { display: flex; color: var(--link); align-items: center; gap: .65rem }
+.kicker::before { content: ""; background: var(--orange); width: 1.75rem; height: 3px }
+.intro h1 { font-size: clamp(3.3rem, 5.9vw, 5.1rem); line-height: .99; letter-spacing: -.062em; margin: 1.6rem 0 }
+.intro h1 span { color: var(--link) }
+.intro p { max-width: 35ch; color: var(--muted); font-size: clamp(1.05rem, 1.5vw, 1.25rem); margin: 0 0 2rem }
+.intro .fine { font-size: .9rem; margin: 1rem 0 0 }
+.deck, .terminal {
+  background: #191c20; color: #faf9f6; border-radius: var(--large);
+  margin: 0; padding: 1.15rem; box-shadow: 0 16px 28px -16px #130f0c66;
+  border: 1px solid #414347; min-width: 0; color-scheme: dark;
+}
+.deck figcaption, .meta { font-size: .86rem; color: #e7e7e7 }
+.deck figcaption { margin-bottom: 1rem }
+.deck i { display: inline-block; width: 9px; height: 9px; background: var(--orange); border-radius: 50% }
+.frame { background: #090a0c; border-radius: 6px; overflow: hidden }
+.frame svg { display: block; width: 100% }
+.frame[data-ratio="9:16"] svg { clip-path: inset(0 34.18%) }
+.frame[data-ratio="1:1"] svg { clip-path: inset(0 21.875%) }
+.transport { min-height: 4rem; gap: .5rem }
+.transport button, .terminal button {
+  min-width: 44px; min-height: 44px; padding: 0 .75rem; border: 0;
+  border-radius: 7px; background: transparent; font-size: .9rem; font-weight: 650;
+}
+.deck :focus-visible, .terminal :focus-visible { outline-color: #ffad88; outline-offset: 1px }
+#play { display: grid; place-items: center; background: var(--orange); color: var(--black) }
+.transport .mono { margin-right: auto; font-size: .9rem }
+[role=group] { display: flex }
+[aria-pressed=true], .terminal button { background: #383c43 }
+.transport button:hover, .terminal button:hover { box-shadow: inset 0 0 0 1px #fff }
+.track {
+  background: repeating-linear-gradient(90deg, transparent 0 9.6%, #191c20 9.6% 10%),
+              linear-gradient(#ff7741 35%, #a83332 36% 65%, #382536 65%);
+  border-radius: 5px; height: 44px;
+}
+.track input { display: block; width: 100%; height: 100%; margin: 0; appearance: none; background: none; cursor: ew-resize }
+.track input::-webkit-slider-thumb { appearance: none; width: 5px; height: 50px; border-radius: 2px; background: white; box-shadow: 0 0 4px black }
+.track input::-moz-range-thumb { width: 5px; height: 50px; border: 0; background: white }
+.meta { margin-top: .85rem; font-size: .82rem }
+main > section { border-top: 1px solid var(--line); padding-block: clamp(2.5rem, 5vw, 4.5rem) }
+.tools, .flow ol, #quickstart { display: grid; gap: 2.6rem; grid-template-columns: repeat(3, 1fr) }
+.tools, .flow ol { margin-top: 2.5rem }
+.tools > div { background: var(--panel); border: 1px solid var(--line); border-radius: var(--large); padding: 1.5rem }
+.tools h3 { margin: .75rem 0 }
+.tools p, .flow p, main > p, #quickstart p { color: var(--muted); margin-bottom: 0; max-width: 76ch }
+.tools > div > code, .flow code { color: var(--link); font-weight: bold }
+.tools > div > code { font-size: .875rem }
+.flow ol { grid-template-columns: repeat(4, 1fr); padding: 0; list-style: none; gap: 0; counter-reset: stage }
+.flow li { padding: 1.5rem; background: var(--soft); position: relative }
+.flow li + li::before { content: "→"; position: absolute; left: -.6rem; top: 33%; font-size: 1.4rem }
+.flow li { counter-increment: stage }
+.flow li code { display: block; margin-bottom: .25rem; font-size: 1.12rem }
+.flow li::after { content: counter(stage, decimal-leading-zero); position: absolute; right: 1rem; top: 1rem; font: 700 .8125rem ui-monospace, monospace; color: var(--muted) }
+.review { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(2rem, 5vw, 4rem); align-items: center }
+.review h2 { margin: 1rem 0 }
+.review p { color: var(--muted); max-width: 52ch }
+.review img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--large); box-shadow: 0 16px 28px -20px #130f0c66 }
+#quickstart { grid-template-columns: .8fr 1.2fr; align-items: start; padding-bottom: 1rem }
+.steps { padding-left: 1.4rem; color: var(--muted) }
+.steps li { margin-block: 1rem; padding-left: .35rem }
+.steps strong { color: var(--ink) }
+.note { margin-top: 1.5rem; padding: 1.25rem 1.5rem; background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--orange); border-radius: var(--radius) }
+.note p { margin: .5rem 0 0 }
+.more { padding-block: 1.5rem 0 }
+kbd { border: 1px solid var(--muted); border-radius: 4px; padding: .05em .4em }
+#quickstart h2 { margin-top: 1rem }
+.terminal { padding: 1rem 1.5rem }
+.terminal pre { margin-block: 1.25rem; line-height: 1.8 }
+.terminal [role=status] { display: block }
+.reference { display: grid; grid-template-columns: 15rem minmax(0, 1fr); padding-top: 3rem; gap: 4rem }
+.reference article { max-width: 76ch }
+.reference h2 { margin-top: 2.5rem; font-size: 1.9rem }
+.reference li { margin-block: .75rem }
+.reference pre { background: var(--soft); padding: 1rem; border-radius: var(--radius) }
+.reference input { width: 100%; min-height: 44px; margin-block: .75rem; padding: .5rem; border-radius: var(--small); border: 1px solid var(--muted) }
+aside a { display: block; padding-block: .65rem }
+aside nav a { color: inherit; text-decoration: none }
+aside nav a:hover { text-decoration: underline }
+.headerlink { margin-left: .5rem; font-size: .75em; text-decoration: none }
+footer { border-top: 1px solid var(--line); margin-top: 4rem; padding: 2rem 0 3rem }
+footer a { display: flex; align-items: center; min-height: 44px }
+@media (max-width: 58rem) {
+  .hero, #quickstart, .reference, .review { grid-template-columns: 1fr; gap: 2rem }
+  .hero { max-width: 41rem; margin-inline: auto }
+  .intro h1 { font-size: clamp(3rem, 11vw, 5rem) }
+  .intro p { max-width: 44ch }
+  .tools { grid-template-columns: 1fr 1fr; gap: 1.5rem }
+  .flow ol { grid-template-columns: 1fr 1fr }
+  .flow li:nth-child(3)::before { content: none }
+  aside nav { display: none }
+}
+@media (max-width: 40rem) {
+  .mast .wrap { flex-wrap: wrap; gap: .25rem; padding-block: .875rem .25rem }
+  .mast nav { width: 100%; gap: .75rem; font-size: .9rem; justify-content: space-between }
+  .github { padding: 0; border: none }
+  .hero { padding-top: 2rem }
+  .intro h1 { margin-block: 1rem }
+  .intro p { margin-bottom: 1.2rem }
+  .deck { padding: .75rem }
+  .transport { gap: .25rem }
+  .transport button { padding: 0 .45rem; font-size: .8rem }
+  .transport .mono { font-size: .78rem }
+  .tools, .flow ol { grid-template-columns: 1fr }
+  .flow li + li::before, .flow li:nth-child(3)::before { content: "↓"; left: 1.5rem; top: -1rem }
+  .terminal { padding: .875rem }
+  footer .brand { width: 100% }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .intro > *, .deck { animation: rise 560ms var(--ease) backwards }
+  .intro > :nth-child(2) { animation-delay: 70ms }
+  .intro > :nth-child(3) { animation-delay: 140ms }
+  .intro > :nth-child(4) { animation-delay: 210ms }
+  .deck { animation-delay: 160ms }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px) } }
+  .tools > div, .action, .github { transition: transform var(--fast) var(--ease), box-shadow var(--fast) var(--ease), border-color var(--fast) }
+  .terminal button, .transport button { transition: background var(--fast), box-shadow var(--fast), transform 90ms var(--ease) }
+  .transport button:active, .terminal button:active { transform: scale(.95) }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .tools > div:hover { transform: translateY(-3px); border-color: var(--muted) }
+}
+
+/* Theme button. Brand and button sit on the first row; the nav follows (on desktop it moves before the button). */
+.theme-btn { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: 0 .9rem; margin-left: auto; border: 1px solid var(--line); border-radius: var(--radius); background: transparent; font-size: .9rem; font-weight: 650 }
+.theme-btn:hover { border-color: var(--muted) }
+.theme-btn svg { flex: none }
+@media (min-width: 40.01rem) { .mast nav { order: 1; margin-left: auto } .theme-btn { order: 2; margin-left: 0 } }
+@media (max-width: 30rem) { .theme-btn .lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap } .theme-btn { padding: 0 .75rem } }
+.mast .wrap { flex-wrap: wrap }
+/* 404 */
+main > h1 + p { margin: 1.25rem 0 2rem }
+body > main.wrap { padding-block: clamp(3rem, 8vw, 6rem) }
+/* Motion kit tokens, fitted to this site. html:root outranks the kit's :root whichever loads first. */
+html:root { --mk-fast: var(--fast); --mk-ease-out: var(--ease); --mk-rest-shadow: none }
+/* Scroll reveal: motion.js adds rv-wait only below the fold and only when motion is allowed. */
+.rv-wait { opacity: 0; transform: translateY(14px) }
+.rv-in { opacity: 1; transform: none; transition: opacity var(--mk-slow) var(--mk-ease-out), transform var(--mk-slow) var(--mk-ease-out) }
+@media (prefers-reduced-motion: reduce) { .rv-wait { opacity: 1; transform: none } }
+/* Same still end state when the page asks for it with <html data-motion="reduce"> and the OS is on full motion. */
+html[data-motion="reduce"] *, html[data-motion="reduce"] *::before, html[data-motion="reduce"] *::after { animation: none !important; transition: none !important }
+html[data-motion="reduce"] .rv-wait { opacity: 1; transform: none }

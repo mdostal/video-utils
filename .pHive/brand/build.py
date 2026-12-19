@@ -24,7 +24,12 @@ for group, values in tokens.items():
         samples += f"<li>{swatch}<code>{name}</code> {value}</li>"
     samples += "</ul>"
     block = ":root {\n" + "\n".join(rules) + "\n}\n"
-    css += "@media (prefers-color-scheme: dark) {\n" + block + "}\n" if group == "dark" else block
+    if group == "dark":
+        # Dark follows the system unless the page pins a theme: <html data-theme="light|dark"> (the docs site's toggle).
+        css += ("@media (prefers-color-scheme: dark) {\n" + block.replace(":root", ':root:not([data-theme="light"])') + "}\n"
+                + block.replace(":root", ':root[data-theme="dark"]'))
+    else:
+        css += block
 (assets / "tokens.css").write_text(css)
 
 

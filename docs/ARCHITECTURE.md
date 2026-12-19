@@ -114,14 +114,15 @@ credentials are read or stored by this repo — they live entirely in rclone's o
 `rclone copy` is incremental by construction, so no custom resumability logic is needed on top of it.
 
 ## Dashboard (dashboard.py)
-A stdlib-only (`http.server`) local web view: `GET /` lists every slug under `work/`; `GET
-/slug/<slug>` renders that slug's `review.md` (escaped plain text — not rendered Markdown, a
-deliberate v1 simplification), lists `clips.json`'s suggestions, and links to files under
-`clips/<slug>/`; `GET /media/{work,clips}/<slug>/<file>` serves those files (so a browser can play a
-clip or view a thumbnail). Read-only, no authentication, binds to `127.0.0.1` only — a local dev
-convenience tool, not a deployed service. The media route resolves every path against its base
-directory and rejects anything that would escape it (path-traversal guard) rather than trusting the
-URL.
+A stdlib-only (`http.server`) local web view: `GET /` lists every slug under `work/` with its
+thumbnail and a status (clips ready, reviewed or awaiting review); `GET /slug/<slug>` shows a player
+for each clip under `clips/<slug>/`, that slug's `review.md` (escaped plain text, not rendered
+Markdown, a deliberate simplification) and the suggestions from `clips.json`, or the command that
+produces the missing piece. `GET /media/{work,clips}/<slug>/<file>` serves those files with byte-range
+support so a browser can seek inside a clip, and `GET /assets/<name>` serves only the fixed set of
+stylesheets, script, mark and font the pages use. Read-only, no authentication, binds to `127.0.0.1`
+only: a local convenience tool, not a deployed service. Every path is resolved against its base
+directory and rejected if it would escape it (path-traversal guard) rather than trusting the URL.
 
 ## Judge providers (bin/lib/providers/)
 `review.py` is a thin, provider-agnostic CLI: it resolves the transcript (if any) and the review

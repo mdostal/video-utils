@@ -1,12 +1,45 @@
 # video-utils
 
-[![smoke](https://github.com/mdostal/video-utils/actions/workflows/smoke.yml/badge.svg)](https://github.com/mdostal/video-utils/actions/workflows/smoke.yml)
+Turn a recording into short, captioned clips with composable command-line tools.
 
-Small, composable command-line tools for a **build-in-public video pipeline**: pull a raw recording,
-ingest it, let an LLM judge it, and cut shorts — the plumbing between hitting *stop* and hitting *post*.
+[Documentation and interactive preview](https://mdostal.github.io/video-utils/) · [More tools](https://tools.mdostal.com/) · [MIT](LICENSE)
 
-Deliberately Unix-y: each tool does one thing, reads/writes plain files, and configures via env vars.
-Bring your own content repo; this is just the tools.
+![Local review of a synthetic mountain sunrise with a suggested time range and playable clip](docs/assets/dashboard.png)
+
+## Install
+
+On macOS or Linux, install Git, Bash, Python 3 and FFmpeg with ffprobe.
+Run the scripts directly from the checkout.
+
+```bash
+git clone https://github.com/mdostal/video-utils.git
+cd video-utils
+bin/video --help
+```
+
+## Quickstart
+
+Make a four-second test recording and cut the first three seconds. The mock review is a fixed
+example. These commands need no keys or network access after installation.
+
+```bash
+export VIDEO_WORK="$PWD"
+ffmpeg -f lavfi -i testsrc2=s=640x360:r=24 \
+  -f lavfi -i anullsrc -t 4 -c:v libx264 \
+  -c:a aac sample.mp4
+bin/video ingest sample.mp4 demo
+VIDEO_JUDGE_PROVIDER=mock bin/video review sample.mp4 demo
+bin/video clip sample.mp4 demo 0 3 first-light
+bin/video dashboard
+```
+
+Open [the dashboard](http://127.0.0.1:8420/) and choose **demo** to play
+`clips/demo/first-light.mp4`. Press Ctrl+C to stop the server. Keep real footage outside this
+checkout and point `VIDEO_WORK` at your own working folder.
+
+For real suggestions, the default Gemini provider sends the video and any transcript to Google.
+Set `GEMINI_API_KEY` and use `VIDEO_FORCE=1 bin/video review sample.mp4 demo` to replace the
+mock results. To stay local, skip review and supply time ranges to `clip`.
 
 ## What's here
 
@@ -26,25 +59,6 @@ Bring your own content repo; this is just the tools.
 | `bin/backup.sh [raws-dir]` | Push raws to a backup target (Drive, S3, ...) | rclone (configured via `rclone config`) |
 | `bin/flayr-publish.py <ready-dir> [--brand B] [--platforms a,b] [--dry-run]` | Send each clip in a `ready/<slug>/` bundle to [Flayr](https://flayr.social) as a draft post (video + caption) in the chosen brand | a Flayr API key (`FLAYR_API_KEY`) |
 
-## Quick start
-```bash
-cp .env.example .env && edit .env      # set GEMINI_API_KEY, VIDEO_RAWS, VIDEO_WORK
-set -a; source .env; set +a
-
-bin/loom-pull.sh https://www.loom.com/share/<id> my-video   # or drop an OBS recording in $VIDEO_RAWS
-bin/ingest.sh   "$VIDEO_RAWS/my-video.mp4" my-video
-bin/review.py   "$VIDEO_RAWS/my-video.mp4" my-video          # writes work/my-video/review.md + clips.json
-bin/clip.sh     "$VIDEO_RAWS/my-video.mp4" my-video          # cuts work/my-video/clips.json into clips/my-video/
-```
-
-### Or use the CLI
-Every stage above (plus `transcribe`/`caption`) is also reachable through one entrypoint:
-```bash
-bin/video --help
-bin/video ingest "$VIDEO_RAWS/my-video.mp4" my-video
-```
-`bin/video <subcommand>` is a thin wrapper around the same scripts — either interface works.
-
 ## Config (env)
 See `.env.example`. Key ones: `GEMINI_API_KEY` (or `GEMINI_SECRET_NAME`/`_PROJECT` to pull it from
 gcloud Secret Manager), `VIDEO_RAWS` (raw archive dir), `VIDEO_WORK` (where `work/` and `clips/` are written).
@@ -56,20 +70,12 @@ always wins**; the config file only fills in values you haven't exported. Keys a
 var name (e.g. `VIDEO_WHISPER_MODEL`, not a shortened alias). Don't commit your `.videorc`/`video.toml`
 to this repo — they're per-consuming-repo config, already `.gitignore`d.
 
-## Design & roadmap
-- `docs/ARCHITECTURE.md` — the pipeline stages and file conventions.
-- `docs/ROADMAP.md` — the feature backlog (transcription, auto-captioning, platform publishers,
-  Flayr/Opus hooks, a config/CLI, batch mode, a dashboard). This is the plan-from document.
+## Reference
 
-## Status
-Working today: download, ingest, local transcription, LLM review + auto clip-suggestions, clipping,
-captions/srt, 9:16/1:1 reframe, a unified CLI, an optional config file, and resumability — see
-`docs/ROADMAP.md` for exactly which parts of each are verified vs. still 🚧. An automated smoke-test
-suite (`tests/smoke.sh`, CI-integrated) covers most of the pipeline; contributions welcome.
+- [Architecture](docs/ARCHITECTURE.md) covers file conventions, resumability and optional providers.
+- [Roadmap](docs/ROADMAP.md) distinguishes working stages from planned and unverified paths.
+- Run `bash tests/smoke.sh` to exercise the pipeline on synthetic footage.
+- To preview the site, install `mkdocs` (`pip install mkdocs`) and run `mkdocs serve`. The site and dashboard
+  share [design tokens](.pHive/brand/tokens.json). Run `python3 .pHive/brand/build.py` after changing them.
 
-## License
-MIT — see `LICENSE`.
-
-## 📖 Documentation
-
-Full docs: **https://mdostal.github.io/video-utils/**
+[![smoke](https://github.com/mdostal/video-utils/actions/workflows/smoke.yml/badge.svg)](https://github.com/mdostal/video-utils/actions/workflows/smoke.yml)

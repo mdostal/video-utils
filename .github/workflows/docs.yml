@@ -2,7 +2,7 @@ name: Docs
 on:
   push:
     branches: [main]
-    paths: ['docs/**', 'mkdocs.yml', '.github/workflows/docs.yml']
+    paths: ['docs/**', 'theme/**', 'mkdocs.yml', '.github/workflows/docs.yml']
   workflow_dispatch:
 permissions:
   contents: write
@@ -14,5 +14,5 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.x'
-      - run: pip install mkdocs-material
+      - run: pip install "mkdocs>=1.6,<2"
       - run: mkdocs gh-deploy --force

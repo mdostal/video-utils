@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <title>video-utils</title>
+  <rect width="48" height="48" rx="10" fill="#ff6434"/>
+  <path stroke="#191c20" stroke-width="4" d="M7 10v5m0 6v6m0 6v5m34-28v5m0 6v6m0 6v5"/>
+  <path stroke="#191c20" stroke-width="4.5" stroke-linejoin="round" d="m14 15 9 9-9 9m10-1h11"/>
+</svg>

@@ -1,0 +1,56 @@
+@font-face {
+  font-family: Bricolage;
+  src: url(bricolage.woff2) format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+* { box-sizing: border-box }
+:root { color-scheme: light dark; scroll-padding-top: 2rem }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.55 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+h1, h2, h3, .brand, .display {
+  font-family: Bricolage, system-ui, sans-serif;
+  margin: 0;
+  line-height: 1.06;
+  font-weight: 750;
+  letter-spacing: -.04em;
+}
+h1 { font-size: clamp(2.4rem, 5vw, 4.25rem) }
+h2 { font-size: clamp(2rem, 4vw, 3rem) }
+h3 { font-size: 1.4rem }
+a { color: var(--link); text-underline-offset: .22em }
+a:hover { text-decoration-thickness: 2px }
+button, input { color: inherit; font: inherit }
+button { cursor: pointer }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 4px }
+pre, code, kbd, .mono, .label {
+  font-family: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-variant-numeric: tabular-nums;
+}
+code { font-size: .92em }
+pre { white-space: pre-wrap }
+.label { font-size: .8125rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase }
+.muted { color: var(--muted) }
+.brand { display: inline-flex; align-items: center; gap: .65rem; font-size: 1.6rem; color: inherit; text-decoration: none }
+.brand img { width: 36px; height: 36px }
+.wrap { width: min(90%, 76rem); margin-inline: auto }
+.mast { border-bottom: 1px solid var(--line) }
+.mast .wrap, .split { display: flex; justify-content: space-between; align-items: center; gap: 1rem }
+.mast .wrap { min-height: 5rem }
+.mast a, .action { display: inline-flex; align-items: center; min-height: 44px; font-weight: 650 }
+.action {
+  background: var(--orange); color: var(--black); border: 0; text-decoration: none;
+  gap: .7rem; border-radius: var(--radius); padding: .85rem 1.25rem; justify-content: center;
+}
+.action:hover { box-shadow: inset 0 0 0 2px var(--black) }
+img, video { max-width: 100%; display: block }
+@media (max-width: 40rem) {
+  .mast .wrap { min-height: 4.25rem }
+  .brand { font-size: 1.35rem }
+  .brand img { width: 31px; height: 31px }
+}

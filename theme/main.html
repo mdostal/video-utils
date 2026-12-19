@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title }} · video-utils</title>
+  <meta name="description" content="{{ config.site_description }}">
+  <link rel="canonical" href="{{ page.canonical_url }}">
+  {% set assets = 'assets/' | url %}
+  <link rel="icon" href="{{ assets }}mark.svg" type="image/svg+xml">
+  <link rel="icon" href="{{ assets }}icon-32.png" sizes="32x32">
+  <link rel="icon" href="{{ assets }}icon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="{{ assets }}icon-180.png">
+  {% for name in ['tokens', 'base', 'site'] %}
+  <link rel="stylesheet" href="{{ assets }}{{ name }}.css">
+  {% endfor %}
+  <script defer src="{{ assets }}site.js"></script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast">
+  <div class="wrap">
+    <a class="brand" href="{{ '.' | url }}"><img alt="" src="{{ assets }}mark.svg">video-utils</a>
+    <nav aria-label="Main">
+      <a href="{{ '.' | url }}#quickstart">Quickstart</a>
+      {% for item in nav if not item.is_homepage %}
+      <a href="{{ item.url | url }}"{% if item.active %} aria-current="page"{% endif %}>{{ item.title }}</a>
+      {% endfor %}
+      <a href="{{ config.repo_url }}" class="github">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+{% if page.is_homepage %}
+  <div class="hero">
+    <div class="intro">
+      <div class="label kicker">Command-line video tools</div>
+      <h1>One recording.<br>Many cuts<span>.</span></h1>
+      <p>Turn a long recording into short, captioned clips. Pick the moments yourself or ask Gemini for a first pass.</p>
+      <a class="action" href="#quickstart">Quickstart <span aria-hidden="true">↓</span></a>
+      <p class="fine">MIT licensed · macOS &amp; Linux</p>
+    </div>
+    {% include "player.html" %}
+  </div>
+  {{ page.content }}
+{% else %}
+  <div class="reference">
+    <aside>
+      <label class="label" for="query">Search docs</label>
+      <input id="query" type="search" data-index="{{ 'search/search_index.json' | url }}" data-root="{{ '.' | url }}">
+      <div id="results" aria-live="polite"></div>
+      <nav aria-label="On this page">
+        {% for item in page.toc %}{% for child in item.children %}
+        <a href="{{ child.url }}">{{ child.title }}</a>
+        {% endfor %}{% endfor %}
+      </nav>
+    </aside>
+    <article>{{ page.content }}</article>
+  </div>
+{% endif %}
+</main>
+<footer class="wrap split">
+  <a href="{{ '.' | url }}" class="brand"><img src="{{ assets }}mark.svg" alt="">video-utils</a>
+  <a href="https://tools.mdostal.com/">More tools by Mathew Dostal ↗</a>
+  <a href="{{ config.repo_url }}">GitHub ↗</a>
+  <a href="{{ config.repo_url }}/blob/main/LICENSE">MIT license ↗</a>
+</footer>
+</body>
+</html>
